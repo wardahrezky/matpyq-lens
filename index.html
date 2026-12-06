@@ -768,6 +768,71 @@ footer {
   background: #fffdfb;
 }
 
+/* ===== AESTHETIC PUBLIC GALLERY ===== */
+
+#gallery,
+.gallery,
+#publicGallery {
+  gap: 24px;
+}
+
+.item,
+.doc-card,
+.gallery-item {
+  border: 1px solid #eee5e8;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #fdf9fa);
+  box-shadow: 0 8px 26px rgba(100, 83, 91, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.item:hover,
+.doc-card:hover,
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(100, 83, 91, .13);
+}
+
+.item img,
+.doc-card img,
+.gallery-item img {
+  transition: transform .5s ease;
+}
+
+.item:hover img,
+.doc-card:hover img,
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.media-link {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+#search,
+#category {
+  border: 1px solid #eadfe4;
+  border-radius: 30px;
+  padding: 13px 18px;
+  background: #fffdfd;
+  box-shadow: 0 4px 14px rgba(100, 83, 91, .04);
+}
+
+#search:focus,
+#category:focus {
+  outline: none;
+  border-color: #c99aab;
+  box-shadow: 0 0 0 4px rgba(201, 154, 171, .13);
+}
+
+.media-link img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
 </style>
 
 </head>
