@@ -1206,6 +1206,36 @@ header::after {
   }
 }
 
+
+/* ===== PREMIUM LOAD MORE BUTTON ===== */
+
+#gallery .load-more-btn {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 16px auto 28px;
+  padding: 13px 28px;
+  border: 1px solid #d7bdc8;
+  border-radius: 35px;
+  background: linear-gradient(120deg, #526e59, #829783);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(82,110,89,.16);
+  transition: all .3s ease;
+}
+
+#gallery .load-more-btn:hover {
+  background: linear-gradient(120deg, #a47e90, #c59aaa);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(164,126,144,.22);
+}
+
+#gallery .load-more-btn:active {
+  transform: scale(.97);
+}
+
 </style>
 
 </head>
@@ -1487,6 +1517,8 @@ function fillCategories(){
 
 
 
+let galleryVisibleCount = 5;
+  
 function render(){
   const q = document.getElementById('search').value.toLowerCase();
   const c = document.getElementById('category').value;
@@ -1508,7 +1540,7 @@ function render(){
   const gallery = document.getElementById('gallery');
   gallery.replaceChildren();
 
-  filtered.forEach(d => {
+filtered.slice(0, galleryVisibleCount).forEach(d => {
     const card = document.createElement('article');
     card.className = 'item';
 
@@ -1581,6 +1613,22 @@ function render(){
     card.append(mediaBox, title, meta, desc, link);
     gallery.appendChild(card);
   });
+
+  if (filtered.length > galleryVisibleCount) {
+    const moreButton = document.createElement('button');
+
+    moreButton.type = 'button';
+    moreButton.className = 'load-more-btn';
+    moreButton.textContent = 'Muat 5 Dokumentasi Lainnya';
+
+    moreButton.addEventListener('click', () => {
+      galleryVisibleCount += 5;
+      render();
+    });
+
+    gallery.appendChild(moreButton);
+  }
+
 }
 
 
