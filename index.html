@@ -1037,6 +1037,175 @@ header::after {
   background: #f1dce5;
 }
   
+
+/* ==========================================
+   MATPYQ LENS CENTER
+   PREMIUM DOCUMENTATION GALLERY
+========================================== */
+
+/* Susunan galeri */
+#gallery {
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Bingkai utama kartu */
+#gallery article.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  overflow: hidden;
+  border: 1px solid #e7d4dc;
+  border-radius: 25px;
+  background:
+    linear-gradient(145deg, #ffffff 0%, #fffaf9 58%, #f8eff2 100%);
+  box-shadow:
+    0 12px 28px rgba(105, 77, 91, .09),
+    inset 0 0 0 3px rgba(255,255,255,.85);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+/* Aksen garis champagne */
+#gallery article.item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(
+    90deg,
+    #ead9b9,
+    #c69aaa,
+    #ead9b9
+  );
+}
+
+/* Efek ketika kartu disentuh */
+#gallery article.item:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 20px 38px rgba(105, 77, 91, .15),
+    inset 0 0 0 3px rgba(255,255,255,.9);
+  border-color: #d9b9c5;
+}
+
+/* Bingkai foto dan video */
+#gallery .media-gallery {
+  position: relative;
+  margin: 0 0 19px;
+  border: 5px solid #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f7eaf0, #edf2e9);
+  box-shadow: 0 5px 15px rgba(105,77,91,.12);
+}
+
+/* Foto dokumentasi */
+#gallery .media-link img {
+  transition: transform .45s ease, filter .45s ease;
+}
+
+#gallery .media-link:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.04);
+}
+
+/* Judul dokumentasi */
+#gallery article.item h3 {
+  position: relative;
+  margin: 4px 0 12px;
+  padding-bottom: 12px;
+  color: #526b58;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+#gallery article.item h3::after {
+  content: "✿";
+  display: inline-block;
+  margin-left: 9px;
+  color: #c995a8;
+  font-size: 16px;
+}
+
+/* Informasi kategori, tanggal, lokasi */
+#gallery article.item .meta {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 13px;
+  padding: 7px 12px;
+  border: 1px solid #eadce2;
+  border-radius: 30px;
+  background: #f9f0f3;
+  color: #947486;
+  font-size: 11px;
+  letter-spacing: .3px;
+  line-height: 1.6;
+}
+
+/* Deskripsi dokumentasi */
+#gallery article.item p {
+  color: #71666d;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Tombol lihat dokumentasi */
+#gallery article.item > a {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 11px 19px;
+  border: 1px solid #718b76;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #526e59, #829783);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 5px 13px rgba(82,110,89,.17);
+  transition: all .3s ease;
+}
+
+#gallery article.item > a:hover {
+  background: linear-gradient(120deg, #a47e90, #c59aaa);
+  border-color: #b68b9d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(164,126,144,.23);
+}
+
+/* Dekorasi ketika dokumentasi belum memiliki foto */
+#gallery .media-empty {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a17f90;
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: .4px;
+}
+
+/* Penyesuaian layar ponsel */
+@media (max-width: 600px) {
+  #gallery {
+    gap: 19px;
+  }
+
+  #gallery article.item {
+    border-radius: 21px;
+    padding: 11px;
+  }
+
+  #gallery article.item h3 {
+    font-size: 19px;
+  }
+}
+
 </style>
 
 </head>
