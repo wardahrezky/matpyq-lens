@@ -1519,7 +1519,7 @@ function render(){
     const media = d.media || [];
 
     if (media.length > 0) {
-      media.slice(0, 4).forEach((file, index) => {
+      media.slice(0, 1).forEach((file, index) => {
         const mediaLink = document.createElement('a');
         mediaLink.href = file.preview;
         mediaLink.target = '_blank';
