@@ -833,6 +833,108 @@ footer {
   object-fit: cover;
 }
 
+
+/* ===== MATPYQ LENS CENTER - SOFT BLOOM REDESIGN ===== */
+
+body {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(214,174,189,.17), transparent 28%),
+    radial-gradient(circle at 92% 35%, rgba(156,134,169,.12), transparent 30%),
+    linear-gradient(135deg, #faf8f5 0%, #f5f1f3 55%, #f1f5ef 100%);
+}
+
+/* Header elegan */
+header {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 20px 68px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255,255,255,.22), transparent 30%),
+    radial-gradient(circle at 88% 85%, rgba(248,224,233,.24), transparent 30%),
+    linear-gradient(120deg, #405d49 0%, #718c77 48%, #a98798 100%);
+  border-bottom: 5px solid #e4cda8;
+}
+
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.19);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+header::before {
+  width: 270px;
+  height: 270px;
+  top: -145px;
+  left: -95px;
+}
+
+header::after {
+  width: 220px;
+  height: 220px;
+  right: -85px;
+  bottom: -125px;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  text-shadow: 0 3px 18px rgba(35,50,39,.18);
+}
+
+/* Ruang utama */
+main {
+  max-width: 1240px;
+  margin: 42px auto;
+}
+
+/* Panel galeri */
+main > .panel:first-child {
+  background: linear-gradient(135deg, #ffffff 0%, #fff8fa 100%);
+  border: 1px solid #eadce2;
+  border-radius: 28px;
+  box-shadow: 0 14px 38px rgba(116,91,105,.08);
+  padding: 30px;
+}
+
+/* Kartu dokumentasi */
+#gallery .item {
+  border: 1px solid #e8dce1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffffff, #fbf7f8);
+  box-shadow: 0 12px 30px rgba(116,91,105,.09);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#gallery .item:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 19px 38px rgba(116,91,105,.15);
+}
+
+/* Bingkai media dokumentasi */
+#gallery .media-gallery {
+  background: linear-gradient(135deg, #f8edf1, #edf2eb);
+}
+
+/* Kartu statistik dashboard */
+.stat-card {
+  border: 1px solid #e9dfe3;
+  border-radius: 22px;
+  box-shadow: 0 10px 25px rgba(116,91,105,.08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(116,91,105,.13);
+}
+
 </style>
 
 </head>
