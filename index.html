@@ -935,6 +935,108 @@ main > .panel:first-child {
   box-shadow: 0 15px 30px rgba(116,91,105,.13);
 }
 
+
+/* ===== PREMIUM FLORAL GALLERY DECORATION ===== */
+
+/* Ornamen bunga pada header */
+header {
+  isolation: isolate;
+}
+
+header::before {
+  width: 310px;
+  height: 310px;
+  top: -145px;
+  left: -105px;
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow:
+    0 0 0 18px rgba(255,255,255,.035),
+    0 0 0 38px rgba(255,255,255,.025);
+}
+
+header::after {
+  width: 250px;
+  height: 250px;
+  right: -85px;
+  bottom: -135px;
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow:
+    0 0 0 16px rgba(255,255,255,.04),
+    0 0 0 34px rgba(255,255,255,.025);
+}
+
+/* Sentuhan floral di sekitar judul */
+.header-flower {
+  filter: drop-shadow(0 4px 9px rgba(255,255,255,.28));
+  transform: scale(1.12);
+}
+
+/* Garis pemanis judul */
+.header-divider {
+  width: 100px;
+  height: 2px;
+  margin: 20px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f0d9b4,
+    #fff8e9,
+    #f0d9b4,
+    transparent
+  );
+  border-radius: 50%;
+}
+
+/* Kartu galeri seperti bingkai eksklusif */
+#gallery .item {
+  position: relative;
+  border: 1px solid #e7d6dc;
+  border-radius: 25px;
+  padding: 20px;
+  background:
+    linear-gradient(145deg, #ffffff 0%, #fffaf9 65%, #f9f1f3 100%);
+  box-shadow:
+    0 10px 28px rgba(105,82,94,.09),
+    inset 0 0 0 4px rgba(255,255,255,.75);
+}
+
+#gallery .item::after {
+  content: "✿";
+  position: absolute;
+  right: 17px;
+  bottom: 12px;
+  color: rgba(185,130,152,.24);
+  font-size: 19px;
+  pointer-events: none;
+}
+
+/* Bingkai foto lebih lembut */
+#gallery .media-gallery {
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(95,75,85,.10);
+}
+
+/* Sentuhan champagne pada panel */
+.panel {
+  border-color: #eee1e3;
+  box-shadow:
+    0 12px 32px rgba(116,91,105,.075),
+    0 2px 5px rgba(213,183,125,.06);
+}
+
+/* Ornamen kecil pada kartu statistik */
+.stat-card {
+  background: linear-gradient(145deg, #ffffff, #fbf7f4);
+  border-color: #eadfe1;
+}
+
+/* Warna seleksi yang serasi */
+::selection {
+  color: #496451;
+  background: #f1dce5;
+}
+  
 </style>
 
 </head>
