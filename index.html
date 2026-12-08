@@ -1622,9 +1622,16 @@ filtered.slice(0, galleryVisibleCount).forEach(d => {
     moreButton.textContent = 'Muat 5 Dokumentasi Lainnya';
 
     moreButton.addEventListener('click', () => {
-      galleryVisibleCount += 5;
-      render();
-    });
+  moreButton.disabled = true;
+  moreButton.textContent = 'Memuat dokumentasi...';
+
+  callServer('getPublicGalleryData', [docs.length, 4], data => {
+    docs = docs.concat(data.docs || []);
+    galleryHasMore = data.hasMore;
+    galleryVisibleCount = docs.length;
+    render();
+  });
+});
 
     gallery.appendChild(moreButton);
   }
