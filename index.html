@@ -1806,6 +1806,48 @@ header::after {
   box-shadow: none;
 }
 
+  
+/* FINAL FIX NAVIGASI EDITOR */
+#admin .admin-bottom-nav {
+  background: #ffffff !important;
+  border: 1px solid #e5ece7 !important;
+}
+
+#admin .admin-bottom-nav button.admin-nav-btn {
+  background: transparent !important;
+  color: #71847c !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#admin .admin-bottom-nav button.admin-nav-btn span {
+  display: block !important;
+  font-size: 22px !important;
+  line-height: 1.4 !important;
+  opacity: 1 !important;
+}
+
+#admin .admin-bottom-nav button.admin-nav-btn small {
+  color: #71847c !important;
+  font-size: 10px !important;
+}
+
+#admin .admin-bottom-nav button.admin-nav-btn.active {
+  background: #eff8f3 !important;
+  color: #31836d !important;
+  border-radius: 13px !important;
+}
+
+#admin .admin-bottom-nav button.admin-nav-btn.active small {
+  color: #31836d !important;
+}
+
+#admin .admin-bottom-nav button.admin-nav-btn:hover {
+  background: #f3f8f5 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
 </style>
 
 </head>
@@ -1872,39 +1914,41 @@ header::after {
 
 <section id="admin" class="hidden">
   
+
 <nav class="admin-bottom-nav">
 
   <button class="admin-nav-btn active"
     onclick="document.querySelectorAll('#admin > .panel')[0].scrollIntoView({behavior:'smooth'})">
-    <span>▦</span>
+    <span>🏠</span>
     <small>Dashboard</small>
   </button>
 
   <button class="admin-nav-btn"
     onclick="document.querySelectorAll('#admin > .panel')[1].scrollIntoView({behavior:'smooth'})">
-    <span>▥</span>
+    <span>📊</span>
     <small>Analisis</small>
   </button>
 
   <button class="admin-nav-btn"
     onclick="document.querySelectorAll('#admin > .panel')[2].scrollIntoView({behavior:'smooth'})">
-    <span>＋</span>
+    <span>➕</span>
     <small>Tambah</small>
   </button>
 
   <button class="admin-nav-btn"
     onclick="document.querySelectorAll('#admin > .panel')[3].scrollIntoView({behavior:'smooth'})">
-    <span>☁</span>
+    <span>☁️</span>
     <small>Drive</small>
   </button>
 
   <button class="admin-nav-btn"
     onclick="document.querySelectorAll('#admin > .panel')[4].scrollIntoView({behavior:'smooth'})">
-    <span>▤</span>
+    <span>🗂️</span>
     <small>Arsip</small>
   </button>
 
 </nav>
+
 
 
   
