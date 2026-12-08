@@ -1278,8 +1278,8 @@ header::after {
     <h2>Galeri Dokumentasi Madrasah</h2>
     <p>Temukan dokumentasi kegiatan madrasah melalui arsip digital Humas.</p>
     <div class="tools">
-      <input id="search" placeholder="Cari nama kegiatan, lokasi, atau tahun..." oninput="render()">
-      <select id="category" onchange="render()">
+      <input id="search" placeholder="Cari nama kegiatan, lokasi, atau tahun..." oninput="searchGallery()">
+      <select id="category" onchange="searchGallery()">
         <option value="">Semua kategori</option>
       </select>
     </div>
@@ -1614,7 +1614,7 @@ filtered.slice(0, galleryVisibleCount).forEach(d => {
     gallery.appendChild(card);
   });
 
-  if (filtered.length > galleryVisibleCount) {
+  if (galleryHasMore) {
     const moreButton = document.createElement('button');
 
     moreButton.type = 'button';
