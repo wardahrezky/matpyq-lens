@@ -1718,42 +1718,65 @@ header::after {
 </nav>
 
 
-  <!-- DASHBOARD HUMAS -->
-  <div class="panel">
-    <div class="row">
+  
+<!-- DASHBOARD HUMAS -->
+<div class="panel dashboard-welcome">
+
+  <div class="dashboard-topbar">
+    <div class="dashboard-brand">
+      <div class="dashboard-brand-icon">✿</div>
       <div>
-        <h2>Dashboard Humas</h2>
-        <div class="meta">MATPYQ LENS CENTER</div>
+        <div class="dashboard-brand-name">MATPYQ LENS CENTER</div>
+        <div class="dashboard-brand-caption">DIGITAL DOCUMENTATION SYSTEM</div>
       </div>
-      <button class="secondary" onclick="logout()">Keluar</button>
     </div>
 
-    <div class="dashboard-stats">
-      <div class="stat-card">
-        <div class="stat-icon">📁</div>
-        <div class="stats" id="total">0</div>
-        <div class="meta">Total Dokumentasi</div>
-      </div>
+    <button class="dashboard-logout" onclick="logout()">
+      ↪ Keluar
+    </button>
+  </div>
 
-      <div class="stat-card">
-        <div class="stat-icon">📷</div>
-        <div class="stats" id="totalFoto">0</div>
-        <div class="meta">Dokumentasi Foto</div>
-      </div>
+  <div class="dashboard-greeting">
+    <div>
+      <div class="dashboard-eyebrow">RUANG KERJA HUMAS</div>
+      <h2>Selamat Datang, Editor!</h2>
+      <p>Kelola dokumentasi dan arsip kegiatan madrasah dalam satu ruang kerja digital.</p>
+    </div>
+    <div class="dashboard-welcome-icon">🌿</div>
+  </div>
 
-      <div class="stat-card">
-        <div class="stat-icon">🎥</div>
-        <div class="stats" id="totalVideo">0</div>
-        <div class="meta">Dokumentasi Video</div>
-      </div>
+  <div class="dashboard-status">
+    <span class="status-dot"></span>
+    Akses editor aktif
+  </div>
 
-      <div class="stat-card">
-        <div class="stat-icon">☁️</div>
-        <div class="stats" id="totalAkun">0</div>
-        <div class="meta">Akun Google Drive</div>
-      </div>
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <div class="stat-icon">📁</div>
+      <div class="stats" id="total">0</div>
+      <div class="meta">Total Dokumentasi</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📷</div>
+      <div class="stats" id="totalFoto">0</div>
+      <div class="meta">Dokumentasi Foto</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🎥</div>
+      <div class="stats" id="totalVideo">0</div>
+      <div class="meta">Dokumentasi Video</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">☁️</div>
+      <div class="stats" id="totalAkun">0</div>
+      <div class="meta">Akun Google Drive</div>
     </div>
   </div>
+
+</div>
 
   <!-- GRAFIK STATISTIK -->
   <div class="panel">
