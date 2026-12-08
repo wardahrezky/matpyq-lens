@@ -1904,7 +1904,8 @@ header::after {
     <button class="secondary" onclick="showLogin()">Login Humas / Editor</button>
     <div id="login">
       <h3>Akses Pengelola</h3>
-      <input id="pin" type="password" placeholder="Masukkan PIN Editor">
+      <input id="pin" type="password" placeholder="Masukkan PIN Editor"
+  onkeydown="if(event.key === 'Enter') { event.preventDefault(); login(); }">
       <button type="button" onclick="login()">Masuk</button>
       <p id="loginMessage" class="meta"></p>
     </div>
