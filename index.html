@@ -1645,7 +1645,10 @@ filtered.slice(0, galleryVisibleCount).forEach(d => {
   moreButton.disabled = true;
   moreButton.textContent = 'Memuat dokumentasi...';
 
-  callServer('getPublicGalleryData', [docs.length, 4], data => {
+const q = document.getElementById('search').value;
+const c = document.getElementById('category').value;
+
+callServer('getPublicGalleryData', [docs.length, 4, q, c], data => {
     docs = docs.concat(data.docs || []);
     galleryHasMore = data.hasMore;
     galleryVisibleCount = docs.length;
