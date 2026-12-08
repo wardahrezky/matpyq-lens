@@ -1343,6 +1343,203 @@ header::after {
   }
 }
 
+/* =====================================
+   MATPYQ LENS CENTER
+   PROFESSIONAL EDITOR DASHBOARD
+===================================== */
+
+#admin {
+  border: none;
+  border-radius: 0;
+  padding: 12px 0 35px;
+  background: #f8f7f0;
+  color: #263f3b;
+}
+
+/* PANEL DASHBOARD */
+
+#admin > .panel {
+  background: #ffffff;
+  border: 1px solid #e9e8dc;
+  border-radius: 20px;
+  padding: 27px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(39, 69, 62, .045);
+}
+
+#admin > .panel h2,
+#admin > .panel h3 {
+  color: #254b45;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+
+#admin > .panel h2 {
+  font-size: 25px;
+}
+
+#admin > .panel h3 {
+  font-size: 19px;
+}
+
+/* HEADER DASHBOARD */
+
+#admin > .panel:first-child {
+  border: none;
+  background: linear-gradient(125deg, #ffffff, #edf8f4);
+  box-shadow: 0 7px 25px rgba(35, 103, 91, .07);
+}
+
+#admin > .panel:first-child .row {
+  align-items: center;
+}
+
+#admin > .panel:first-child .meta {
+  color: #748b83;
+  letter-spacing: 1.2px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* KARTU STATISTIK */
+
+#admin .dashboard-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 26px;
+}
+
+#admin .stat-card {
+  background: #ffffff;
+  border: 1px solid #e8eee9;
+  border-left: none;
+  border-radius: 17px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(39, 69, 62, .045);
+}
+
+#admin .stat-card:nth-child(1) {
+  background: #e9f7f2;
+}
+
+#admin .stat-card:nth-child(2) {
+  background: #f0f5ed;
+}
+
+#admin .stat-card:nth-child(3) {
+  background: #f0eff8;
+}
+
+#admin .stat-card:nth-child(4) {
+  background: #faf3e8;
+}
+
+#admin .stat-icon {
+  font-size: 25px;
+}
+
+#admin .stat-card .stats {
+  color: #245e54;
+  font-size: 31px;
+  font-weight: 800;
+}
+
+#admin .stat-card .meta {
+  color: #667b73;
+  font-size: 11px;
+}
+
+/* GRAFIK */
+
+#admin .chart-card {
+  background: #fff;
+  border: 1px solid #e9eee9;
+  border-radius: 17px;
+  box-shadow: none;
+  padding: 21px;
+}
+
+#admin .chart-card h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 750;
+  color: #31574f;
+}
+
+/* FORMULIR */
+
+#admin input,
+#admin select,
+#admin textarea {
+  background: #fbfcfa;
+  border: 1px solid #e2e9e3;
+  border-radius: 11px;
+  color: #304b43;
+}
+
+#admin input:focus,
+#admin select:focus,
+#admin textarea:focus {
+  border-color: #45b9a6;
+  box-shadow: 0 0 0 4px rgba(69, 185, 166, .12);
+}
+
+#admin label {
+  color: #42645b;
+  font-size: 12px;
+}
+
+/* TOMBOL */
+
+#admin button {
+  background: #168f80;
+  border-radius: 11px;
+  padding: 12px 19px;
+}
+
+#admin button:hover {
+  background: #107567;
+}
+
+#admin button.secondary {
+  background: #e6f4ef;
+  color: #197e70;
+  border: 1px solid #d5ebe3;
+}
+
+#admin button.secondary:hover {
+  background: #d7eee6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  #admin > .panel {
+    padding: 19px;
+    border-radius: 16px;
+  }
+
+  #admin .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #admin .stat-card {
+    padding: 15px;
+  }
+
+  #admin .stat-card .stats {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  #admin .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 
 </head>
