@@ -1518,7 +1518,27 @@ function fillCategories(){
 
 
 let galleryVisibleCount = 5;
+
   
+let searchTimer = null;
+
+function searchGallery() {
+  clearTimeout(searchTimer);
+
+  searchTimer = setTimeout(() => {
+    const q = document.getElementById('search').value;
+    const c = document.getElementById('category').value;
+
+    callServer('getPublicGalleryData', [0, 4, q, c], data => {
+      docs = data.docs || [];
+      galleryHasMore = data.hasMore;
+      galleryVisibleCount = docs.length;
+
+      render();
+    });
+  }, 300);
+}
+
 function render(){
   const q = document.getElementById('search').value.toLowerCase();
   const c = document.getElementById('category').value;
