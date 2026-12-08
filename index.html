@@ -1902,14 +1902,20 @@ header::after {
 
   <section class="panel" style="margin-top:25px">
     <button class="secondary" onclick="showLogin()">Login Humas / Editor</button>
-    <div id="login">
-      <h3>Akses Pengelola</h3>
-      <input id="pin" type="password" placeholder="Masukkan PIN Editor"
-  onkeydown="if(event.key === 'Enter') { event.preventDefault(); login(); }">
-      <button type="button" onclick="login()">Masuk</button>
-      <p id="loginMessage" class="meta"></p>
-    </div>
-  </section>
+   
+<form id="login" onsubmit="event.preventDefault(); login();">
+  <h3>Akses Pengelola</h3>
+
+  <input
+    id="pin"
+    type="password"
+    placeholder="Masukkan PIN Editor"
+  >
+
+  <button type="submit">Masuk</button>
+
+  <p id="loginMessage" class="meta"></p>
+</form>
 
   
 
