@@ -1922,39 +1922,41 @@ header::after {
 <section id="admin" class="hidden">
   
 
+
 <nav class="admin-bottom-nav">
 
   <button class="admin-nav-btn active"
-    onclick="document.querySelectorAll('#admin > .panel')[0].scrollIntoView({behavior:'smooth'})">
+    onclick="navigateAdmin(0, this)">
     <span>🏠</span>
     <small>Dashboard</small>
   </button>
 
   <button class="admin-nav-btn"
-    onclick="document.querySelectorAll('#admin > .panel')[1].scrollIntoView({behavior:'smooth'})">
+    onclick="navigateAdmin(1, this)">
     <span>📊</span>
     <small>Analisis</small>
   </button>
 
   <button class="admin-nav-btn"
-    onclick="document.querySelectorAll('#admin > .panel')[2].scrollIntoView({behavior:'smooth'})">
+    onclick="navigateAdmin(2, this)">
     <span>➕</span>
     <small>Tambah</small>
   </button>
 
   <button class="admin-nav-btn"
-    onclick="document.querySelectorAll('#admin > .panel')[3].scrollIntoView({behavior:'smooth'})">
+    onclick="navigateAdmin(3, this)">
     <span>☁️</span>
     <small>Drive</small>
   </button>
 
   <button class="admin-nav-btn"
-    onclick="document.querySelectorAll('#admin > .panel')[4].scrollIntoView({behavior:'smooth'})">
+    onclick="navigateAdmin(4, this)">
     <span>🗂️</span>
     <small>Arsip</small>
   </button>
 
 </nav>
+
 
 
 
@@ -2344,7 +2346,29 @@ callServer('getPublicGalleryData', [docs.length, 4, q, c], data => {
 function showLogin(){
   document.getElementById('login').classList.toggle('hidden');
 }
-  
+ 
+function navigateAdmin(index, button) {
+  const panels = document.querySelectorAll('#admin > .panel');
+  const navButtons = document.querySelectorAll(
+    '#admin .admin-bottom-nav .admin-nav-btn'
+  );
+
+  if (!panels[index]) return;
+
+  // Pindahkan tampilan ke bagian yang dipilih
+  panels[index].scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+
+  // Perbarui menu yang aktif
+  navButtons.forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+}
+ 
 function login(){
   const pin = document.getElementById('pin').value.trim();
 
