@@ -1933,7 +1933,74 @@ header::after {
     border-radius: 13px;
   }
 }
+/* =================================
+   FORMULIR EDITOR PREMIUM
+================================= */
 
+#admin .form-content {
+  background: linear-gradient(145deg, #ffffff, #f7fbf8);
+  padding: 25px;
+  border: 1px solid #e4eee7;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(45, 85, 65, 0.06);
+}
+
+#admin .form-content label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #426b59;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+#admin .form-content input,
+#admin .form-content select,
+#admin .form-content textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #354b40;
+  font: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#admin .form-content input:focus,
+#admin .form-content select:focus,
+#admin .form-content textarea:focus {
+  outline: none;
+  border-color: #83b69a;
+  box-shadow: 0 0 0 4px rgba(131, 182, 154, .14);
+}
+
+#admin .form-content textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#admin .form-content button {
+  margin-top: 18px;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-weight: 700;
+}
+
+#admin .form-content button.secondary {
+  margin-left: 8px;
+}
+
+@media (max-width: 480px) {
+  #admin .form-content {
+    padding: 17px;
+  }
+
+  #admin .form-content button {
+    width: 100%;
+    margin: 10px 0 0;
+  }
+}
 </style>
 
 </head>
@@ -2137,6 +2204,7 @@ header::after {
     <h3>Tambah / Edit Dokumentasi</h3>
     <input id="docId" type="hidden">
 
+    <div class="form-content">
     <label>Nama kegiatan</label>
     <input id="nama" placeholder="Nama kegiatan">
 
@@ -2168,6 +2236,7 @@ header::after {
     <button onclick="saveDoc()">Simpan Dokumentasi</button>
     <button class="secondary" onclick="clearForm()">Bersihkan</button>
     <p id="saveMessage" class="meta"></p>
+      </div>
   </div>
 
   <!-- KELOLA AKUN DRIVE -->
