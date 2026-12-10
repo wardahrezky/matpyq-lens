@@ -2347,27 +2347,39 @@ function showLogin(){
   document.getElementById('login').classList.toggle('hidden');
 }
  
+
 function navigateAdmin(index, button) {
   const panels = document.querySelectorAll('#admin > .panel');
+
   const navButtons = document.querySelectorAll(
     '#admin .admin-bottom-nav .admin-nav-btn'
   );
 
-  if (!panels[index]) return;
-
-  // Pindahkan tampilan ke bagian yang dipilih
-  panels[index].scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
+  // Tampilkan hanya ruang yang dipilih
+  panels.forEach((panel, i) => {
+    if (i === index) {
+      panel.classList.remove('hidden');
+    } else {
+      panel.classList.add('hidden');
+    }
   });
 
-  // Perbarui menu yang aktif
+  // Perbarui menu aktif
   navButtons.forEach(btn => {
     btn.classList.remove('active');
   });
 
-  button.classList.add('active');
+  if (button) {
+    button.classList.add('active');
+  }
+
+  // Kembali ke bagian atas ruang kerja
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
 }
+
  
 function login(){
   const pin = document.getElementById('pin').value.trim();
@@ -2395,7 +2407,9 @@ function login(){
 
     document.getElementById('login').classList.add('hidden');
     document.getElementById('admin').classList.remove('hidden');
-
+    
+navigateAdmin(0, document.querySelector('#admin .admin-nav-btn'));
+    
     loadAdmin();
   });
 }
