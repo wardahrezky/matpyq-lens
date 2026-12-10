@@ -2542,7 +2542,13 @@ callServer('getPublicGalleryData', [docs.length, 4, q, c], data => {
 
 }
 
-
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(() => console.log('MATPYQ LENS PWA aktif'))
+      .catch(error => console.error('PWA gagal:', error));
+  });
+}
 function showLogin(){
   document.getElementById('login').classList.toggle('hidden');
 }
