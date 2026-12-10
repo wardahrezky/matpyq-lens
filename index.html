@@ -2001,6 +2001,38 @@ header::after {
     margin: 10px 0 0;
   }
 }
+  /* AKSES LOGIN EDITOR MINIMALIS */
+.editor-access {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 25px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.editor-login-link {
+  width: auto !important;
+  padding: 7px 15px !important;
+  background: transparent !important;
+  color: #8a9b90 !important;
+  border: 1px solid #e5ece6 !important;
+  border-radius: 30px !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: .3px;
+  transition: all .2s ease;
+}
+
+.editor-login-link:hover {
+  background: #f1f7f2 !important;
+  color: #547b65 !important;
+  border-color: #d5e5d9 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
 </style>
 
 </head>
@@ -2054,7 +2086,11 @@ header::after {
   <section id="gallery" class="grid"></section>
 
   <section class="panel" style="margin-top:25px">
-    <button class="secondary" onclick="showLogin()">Login Humas / Editor</button>
+ <div class="editor-access">
+  <button class="editor-login-link" onclick="showLogin()">
+    ♡ Login Editor
+  </button>
+</div>
    
 <form id="login" onsubmit="event.preventDefault(); login();">
   <h3>Akses Pengelola</h3>
