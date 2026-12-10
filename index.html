@@ -2042,6 +2042,35 @@ header::after {
   transform: none !important;
   box-shadow: none !important;
 }
+  /* RESPONSIVE GALERI UNTUK HP */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .item {
+    padding: 16px;
+    border-radius: 17px;
+  }
+}
+  /* PENCARIAN GALERI DI LAYAR HP */
+@media (max-width: 600px) {
+  .tools {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tools input,
+  .tools select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 5px 0;
+  }
+}
+  
 </style>
 
 </head>
