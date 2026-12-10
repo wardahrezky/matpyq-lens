@@ -2348,6 +2348,7 @@ function showLogin(){
 }
  
 
+
 function navigateAdmin(index, button) {
   const panels = document.querySelectorAll('#admin > .panel');
 
@@ -2355,13 +2356,11 @@ function navigateAdmin(index, button) {
     '#admin .admin-bottom-nav .admin-nav-btn'
   );
 
-  // Tampilkan hanya ruang yang dipilih
+  if (!panels[index]) return;
+
+  // Tampilkan ruang yang dipilih
   panels.forEach((panel, i) => {
-    if (i === index) {
-      panel.classList.remove('hidden');
-    } else {
-      panel.classList.add('hidden');
-    }
+    panel.classList.toggle('hidden', i !== index);
   });
 
   // Perbarui menu aktif
@@ -2373,10 +2372,10 @@ function navigateAdmin(index, button) {
     button.classList.add('active');
   }
 
-  // Kembali ke bagian atas ruang kerja
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
+  // Langsung arahkan ke ruang yang dipilih
+  panels[index].scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
   });
 }
 
