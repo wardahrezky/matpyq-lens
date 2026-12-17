@@ -2378,7 +2378,8 @@ function val(id){
   return el ? el.value.trim() : '';
 }
 
-function callServer(name, args, success) {
+
+function callServer(name, args, success, failure) {
   fetch('/api/gas', {
     method: 'POST',
     headers: {
@@ -2402,7 +2403,11 @@ function callServer(name, args, success) {
   })
   .then(success)
   .catch(error => {
-    alert(error.message || error);
+    if (failure) {
+      failure(error);
+    } else {
+      alert(error.message || error);
+    }
   });
 }
 
