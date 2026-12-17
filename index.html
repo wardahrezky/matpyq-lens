@@ -2371,7 +2371,7 @@ header::after {
 let docs=[];
 let categories=[];
 let accounts=[];
-let token='';
+let token = sessionStorage.getItem('matpyq_editor_token') || '';
 
 function val(id){
   const el = document.getElementById(id);
@@ -2643,6 +2643,7 @@ function login(){
     }
 
     token = result.token;
+sessionStorage.setItem('matpyq_editor_token', token);
 
     document.getElementById('login').classList.add('hidden');
     document.getElementById('admin').classList.remove('hidden');
@@ -2740,8 +2741,9 @@ function renderCharts() {
 
 
 
+
 function loadAdmin(){
-  callServer('getAdminData',[token],data=>{
+  callServer('getAdminData', [token], data => {
     docs = data.docs || [];
     categories = data.categories || [];
     accounts = data.accounts || [];
@@ -2751,8 +2753,7 @@ function loadAdmin(){
     render();
     renderCharts();
 
-    document.getElementById('total').textContent =
-      docs.length;
+    document.getElementById('total').textContent = docs.length;
 
     document.getElementById('totalFoto').textContent =
       docs.filter(d =>
@@ -2771,11 +2772,14 @@ function loadAdmin(){
     renderAccounts();
 
     document.getElementById('admin').scrollIntoView();
+  }, error => {
+    alert('Sesi editor tidak dapat dipulihkan. Silakan login kembali.');
+    token = '';
+    sessionStorage.removeItem('matpyq_editor_token');
+    document.getElementById('admin').classList.add('hidden');
+    document.getElementById('login').classList.remove('hidden');
   });
 }
-
-
-
 
 
 function saveDoc(){
@@ -2976,7 +2980,8 @@ function renderAccounts(){
 }
 
 function logout(){
-  token='';
+  token = '';
+sessionStorage.removeItem('matpyq_editor_token');
   document.getElementById('admin').classList.add('hidden');
   document.getElementById('pin').value='';
 }
@@ -3072,6 +3077,18 @@ function load(){
 }
 
 load();
+
+  
+window.addEventListener('load', () => {
+  if (!token) return;
+
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('admin').classList.remove('hidden');
+
+  navigateAdmin(0, document.querySelector('#admin .admin-nav-btn'));
+
+  loadAdmin();
+});
 
 </script>
 
