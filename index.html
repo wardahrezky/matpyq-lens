@@ -2772,6 +2772,7 @@ function loadAdmin(){
 
 
 
+
 function saveDoc(){
   const data = {
     nama: val('nama'),
@@ -2783,7 +2784,20 @@ function saveDoc(){
     link: val('link'),
     akun: val('akun')
   };
-  function clearForm(){
+
+  const id = val('docId');
+  const method = id ? 'updateDocument' : 'saveDocument';
+  const args = id ? [token, id, data] : [token, data];
+
+  callServer(method, args, () => {
+    document.getElementById('saveMessage').textContent =
+      'Dokumentasi berhasil disimpan.';
+
+    loadAdmin();
+  });
+}
+
+function clearForm(){
   document.getElementById('docId').value = '';
 
   const fields = [
@@ -2799,25 +2813,19 @@ function saveDoc(){
 
   fields.forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.value = '';
+    if (el) {
+      if (id === 'jenis') {
+        el.selectedIndex = 0;
+      } else {
+        el.value = '';
+      }
+    }
   });
 
   document.getElementById('saveMessage').textContent = '';
-
   document.getElementById('nama').focus();
 }
 
-  const id = val('docId');
-  const method = id ? 'updateDocument' : 'saveDocument';
-  const args = id ? [token, id, data] : [token, data];
-
-  callServer(method, args, () => {
-    document.getElementById('saveMessage').textContent =
-      'Dokumentasi berhasil disimpan.';
-
-    loadAdmin();
-  });
-}
 
 function renderAdmin(){
   const el = document.getElementById('adminList');
