@@ -2939,6 +2939,7 @@ function editDoc(d){
   document.getElementById('deskripsi').value=d.deskripsi;
   document.getElementById('jenis').value=d.jenis;
   document.getElementById('link').value=d.link;
+  document.getElementById('youtube').value=d.youtube || '';
   const a=accounts.find(x=>x.email===d.email);
   document.getElementById('akun').value=a?a.id:'';
   document.getElementById('nama').scrollIntoView();
