@@ -2954,7 +2954,8 @@ function editDoc(d){
   document.getElementById('youtube').value=d.youtube || '';
   const a=accounts.find(x=>x.email===d.email);
   document.getElementById('akun').value=a?a.id:'';
-  document.getElementById('nama').scrollIntoView();
+  navigateAdmin(2, document.querySelectorAll('#admin .admin-nav-btn')[2]);
+document.getElementById('nama').scrollIntoView();
 }
 
 function deleteDoc(id){
