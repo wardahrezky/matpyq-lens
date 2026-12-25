@@ -2549,7 +2549,19 @@ filtered.slice(0, galleryVisibleCount).forEach(d => {
     link.textContent = 'Lihat Semua Dokumentasi';
 
     card.append(mediaBox, title, meta, desc, link);
-    gallery.appendChild(card);
+
+if (d.youtube) {
+  const youtubeLink = document.createElement('a');
+  youtubeLink.href = d.youtube;
+  youtubeLink.target = '_blank';
+  youtubeLink.rel = 'noopener noreferrer';
+  youtubeLink.textContent = '▶ Tonton Live YouTube';
+  youtubeLink.className = 'youtube-link';
+
+  card.appendChild(youtubeLink);
+}
+
+gallery.appendChild(card);
   });
 
   if (galleryHasMore) {
